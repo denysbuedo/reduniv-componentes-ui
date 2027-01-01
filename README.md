@@ -1,6 +1,6 @@
-# RedUniv · Componentes UI y recursos de diseño
+# Reduniv · Componentes UI y recursos de diseño
 
-Referencia común para la identidad digital de RedUniv. No contiene lógica de negocio ni sustituye los repositorios de las aplicaciones.
+Referencia común para la identidad digital de Reduniv. No contiene lógica de negocio ni sustituye los repositorios de las aplicaciones.
 
 ## Organización
 
