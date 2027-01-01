@@ -1,0 +1,54 @@
+{
+  "brand": {
+    "name": "COSECHA",
+    "version": "1.4",
+    "family": "RedUniv",
+    "url": "https://cosecha.reduniv.edu.cu/"
+  },
+  "color": {
+    "brand": {
+      "primary": "#102B46",
+      "deep": "#0C1D30",
+      "mint": "#49DCCB",
+      "teal": "#13B9AA",
+      "blue": "#2776C9"
+    },
+    "text": {
+      "primary": "#102B46",
+      "secondary": "#4B6278",
+      "inverse": "#FFFFFF",
+      "repositoryInviteAction": "#126B66"
+    },
+    "surface": {
+      "base": "#FFFFFF",
+      "muted": "#F5F9FC",
+      "accent": "#E9FBF7",
+      "repositoryInvite": "#EDF8F6"
+    },
+    "border": {
+      "default": "#D8E5ED"
+    }
+  },
+  "typography": {
+    "sans": "Inter, system-ui, -apple-system, Segoe UI, sans-serif",
+    "mono": "IBM Plex Mono, ui-monospace, monospace"
+  },
+  "layout": {
+    "navigationHeightDesktop": "72px",
+    "navigationHeightMobile": "64px",
+    "contentMaxWidth": "1280px",
+    "heroGraphicMaxWidthDesktop": "580px",
+    "heroGraphicHeightDesktop": "390px",
+    "searchMaxWidth": "1280px",
+    "searchPlacement": "sección blanca propia después de la franja de estadísticas",
+    "heroMinHeightDesktop": "470px",
+    "searchButtonLayout": "separado del campo; ancho 150px en escritorio",
+    "repositoryInvite": "debajo del buscador; enlace secundario"
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "12px",
+    "lg": "20px",
+    "xl": "28px"
+  }
+}

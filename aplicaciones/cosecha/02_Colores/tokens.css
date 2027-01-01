@@ -1,0 +1,15 @@
+:root {
+  --ru-primary: #102B46;
+  --ru-deep: #0C1D30;
+  --ru-mint: #49DCCB;
+  --ru-teal: #13B9AA;
+  --ru-blue: #2776C9;
+  --ru-slate: #4B6278;
+  --ru-cloud: #F5F9FC;
+  --ru-white: #FFFFFF;
+  --ru-border: #D8E5ED;
+  --ru-pale: #E9FBF7;
+  --ru-header-height: 72px;
+  --ru-container: 1280px;
+}
+@media(max-width:768px){:root{--ru-header-height:64px}}

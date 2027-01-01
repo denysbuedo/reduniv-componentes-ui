@@ -1,0 +1,20 @@
+<div class="rd-user-menu">
+      <button class="rd-user-trigger" type="button"
+        aria-expanded="false" aria-controls="rd-user-panel"
+        aria-label="Opciones de cuenta de Usuario de ejemplo">
+        <span class="rd-user-avatar" aria-hidden="true">UE</span>
+        <!-- Si existe fotografía autorizada, usar un img con alt vacío dentro del avatar. -->
+        <span class="rd-user-name">Usuario de ejemplo</span>
+        <span class="rd-user-ellipsis" aria-hidden="true"></span>
+      </button>
+      <nav class="rd-user-panel" id="rd-user-panel" aria-label="Opciones de la cuenta" hidden>
+        <button type="button" class="rd-user-option" data-rd-action="profile">Mi perfil</button>
+        <!-- Insertar aquí acciones propias de la aplicación, p. ej. Mis repositorios en COSECHA. -->
+        <button type="button" class="rd-user-option" data-rd-action="notifications">Notificaciones</button>
+        <!-- Renderizar Administración solo si la sesión tiene el permiso correspondiente.
+             Esta condición visual no sustituye la autorización en el servidor. -->
+        <button type="button" class="rd-user-option" data-rd-action="administration" hidden>Administración</button>
+        <hr class="rd-user-separator">
+        <button type="button" class="rd-user-option rd-user-logout" data-rd-action="logout">Cerrar sesión</button>
+      </nav>
+    </div>

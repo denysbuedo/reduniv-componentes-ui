@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedUniv · Menú de usuario</title>
+<style>
+/* Componente común RedUniv. Copiar estos estilos al sistema de diseño compartido. */
+.rd-user-menu {
+  --rd-user-text: #102B46;
+  --rd-user-hover: #F5F7FA;
+  --rd-user-focus: #3E6FB1;
+  --rd-avatar-bg: #DDF4F0;
+  --rd-avatar-text: #126B66;
+  --rd-popover-border: #D8E5ED;
+  font: 14px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--rd-user-text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+.rd-user-menu *, .rd-user-menu *::before, .rd-user-menu *::after {box-sizing: border-box;}
+.rd-user-menu [hidden] {display: none !important;}
+.rd-user-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.rd-user-trigger:hover, .rd-user-trigger[aria-expanded="true"] {background: var(--rd-user-hover);}
+.rd-user-trigger:focus-visible, .rd-user-option:focus-visible {
+  outline: 2px solid var(--rd-user-focus);
+  outline-offset: 3px;
+}
+.rd-user-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--rd-avatar-bg);
+  color: var(--rd-avatar-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.rd-user-avatar img {display: block;width:100%;height:100%;object-fit:cover;}
+.rd-user-name {max-width: 230px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
+/* Tres puntos horizontales: puramente visuales; el control es el botón completo. */
+.rd-user-ellipsis {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: #52657A;
+}
+.rd-user-ellipsis::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -6px 0 currentColor, 6px 0 currentColor;
+}
+.rd-user-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: min(242px, calc(100vw - 32px));
+  padding: 6px;
+  border: 1px solid var(--rd-popover-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(16,43,70,.12);
+}
+.rd-user-option {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rd-user-option:hover {background: var(--rd-user-hover);}
+.rd-user-separator {height:1px;background:var(--rd-popover-border);border:0;margin:6px 5px;}
+.rd-user-logout {color:#9D2938;}
+@media(max-width: 600px) {
+  .rd-user-name {display:none;}
+  .rd-user-trigger {gap:5px;padding-inline:6px;}
+}
+@media(prefers-reduced-motion: reduce) { .rd-user-menu * {scroll-behavior:auto;} }
+/* Solo para la página de demostración; no copiar a producción. */
+.demo-page{margin:0;background:#F5F7FA;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#102B46}
+.demo-header{background:#fff;border-bottom:1px solid #D8E5ED}
+.demo-inner{max-width:1280px;margin:auto;padding:0 24px;min-height:72px;display:flex;justify-content:flex-end;align-items:center}
+.demo-status{max-width:1280px;margin:24px auto;padding:0 24px;color:#52657A;font-size:13px}
+@media(max-width:600px){.demo-inner{padding:0 16px;min-height:64px}.demo-status{padding:0 16px}}
+</style>
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="demo-inner">
+    <!-- COMIENZO DEL COMPONENTE. El nombre y las iniciales proceden de la sesión autenticada. -->
+    <div class="rd-user-menu">
+      <button class="rd-user-trigger" type="button"
+        aria-expanded="false" aria-controls="rd-user-panel"
+        aria-label="Opciones de cuenta de Usuario de ejemplo">
+        <span class="rd-user-avatar" aria-hidden="true">UE</span>
+        <!-- Si existe fotografía autorizada, usar un img con alt vacío dentro del avatar. -->
+        <span class="rd-user-name">Usuario de ejemplo</span>
+        <span class="rd-user-ellipsis" aria-hidden="true"></span>
+      </button>
+      <nav class="rd-user-panel" id="rd-user-panel" aria-label="Opciones de la cuenta" hidden>
+        <button type="button" class="rd-user-option" data-rd-action="profile">Mi perfil</button>
+        <!-- Insertar aquí acciones propias de la aplicación, p. ej. Mis repositorios en COSECHA. -->
+        <button type="button" class="rd-user-option" data-rd-action="notifications">Notificaciones</button>
+        <!-- Renderizar Administración solo si la sesión tiene el permiso correspondiente.
+             Esta condición visual no sustituye la autorización en el servidor. -->
+        <button type="button" class="rd-user-option" data-rd-action="administration" hidden>Administración</button>
+        <hr class="rd-user-separator">
+        <button type="button" class="rd-user-option rd-user-logout" data-rd-action="logout">Cerrar sesión</button>
+      </nav>
+    </div>
+    <!-- FIN DEL COMPONENTE. -->
+  </div>
+</header>
+<p class="demo-status" role="status" id="demo-status">Demostración local. Pulsa el nombre, el avatar o los tres puntos.</p>
+<script>
+/* Comportamiento común. En producción, conectar las acciones al enrutador y al servicio de identidad. */
+function initRedunivUserMenu(root) {
+  const trigger = root.querySelector('.rd-user-trigger');
+  const panel = root.querySelector('.rd-user-panel');
+  const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
+  function setOpen(open, restoreFocus = false) {
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (restoreFocus) trigger.focus();
+  }
+  trigger.addEventListener('click', () => setOpen(!isOpen()));
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      setOpen(false, true);
+    }
+  });
+  // Tab recorre las opciones como controles nativos; no se emplea role="menu".
+  root.addEventListener('focusout', event => {
+    if (event.relatedTarget && !root.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (isOpen() && !root.contains(event.target)) setOpen(false);
+  });
+  panel.addEventListener('click', event => {
+    const option = event.target.closest('[data-rd-action]');
+    if (!option || !panel.contains(option)) return;
+    setOpen(false, true);
+    root.dispatchEvent(new CustomEvent('reduniv:user-action', {
+      bubbles: true,
+      detail: {action: option.dataset.rdAction}
+    }));
+  });
+}
+document.querySelectorAll('.rd-user-menu').forEach(initRedunivUserMenu);
+
+/* Solo demostración: sustituir este listener por la integración real.
+   profile/notifications/administration: navegación de la aplicación.
+   logout: utilizar el mecanismo de cierre de sesión aprobado (Keycloak). */
+document.addEventListener('reduniv:user-action', event => {
+  document.getElementById('demo-status').textContent =
+    'Acción seleccionada: ' + event.detail.action + '. La demo no cambia ninguna sesión real.';
+});
+</script>
+</body>
+</html>

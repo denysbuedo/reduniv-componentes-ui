@@ -1,0 +1,122 @@
+/* Reduniv — pie institucional compartido.
+ * --reduniv-container-width debe coincidir con el ancho del contenedor del encabezado.
+ */
+.reduniv-footer {
+  --rf-bg: #0C1D30;
+  --rf-text: #E4EEF5;
+  --rf-muted: #C0CEDB;
+  --rf-divider: #30445A;
+  --rf-accent: #49DCCB;
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+.reduniv-footer, .reduniv-footer * { box-sizing: border-box; }
+.reduniv-footer .rf-container {
+  width: 100%;
+  max-width: calc(var(--reduniv-container-width, 1280px) + 2 * var(--rf-gutter, 24px));
+  margin-inline: auto;
+  padding-inline: var(--rf-gutter, 24px);
+}
+.reduniv-footer .rf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 40px;
+  padding-block: 32px;
+}
+.reduniv-footer .rf-identity {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-width: 0;
+}
+.reduniv-footer .rf-logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 184px;
+  padding: 11px 13px;
+  background: #fff;
+  border-radius: 6px;
+}
+.reduniv-footer .rf-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1178 / 481;
+  object-fit: contain;
+}
+.reduniv-footer .rf-name {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 650;
+  color: #fff;
+  max-width: 610px;
+}
+.reduniv-footer .rf-affiliation {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--rf-muted);
+}
+.reduniv-footer .rf-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 222px;
+  padding-inline-start: 28px;
+  border-inline-start: 1px solid var(--rf-divider);
+}
+.reduniv-footer .rf-nav-title {
+  margin: 0 0 1px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff;
+}
+.reduniv-footer a {
+  color: var(--rf-text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.reduniv-footer .rf-nav a, .reduniv-footer .rf-legal a {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.reduniv-footer a:hover { color: var(--rf-accent); text-decoration: underline; }
+.reduniv-footer a:focus-visible { outline: 2px solid var(--rf-accent); outline-offset: 4px; border-radius: 3px; }
+.reduniv-footer .rf-bottom {
+  border-top: 1px solid var(--rf-divider);
+  padding-block: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 24px;
+  font-size: 12px;
+  color: var(--rf-muted);
+}
+.reduniv-footer .rf-bottom p { margin: 0; }
+.reduniv-footer .rf-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 900px) {
+  .reduniv-footer .rf-main { gap: 24px; }
+  .reduniv-footer .rf-identity { gap: 16px; }
+  .reduniv-footer .rf-logo { width: 150px; }
+  .reduniv-footer .rf-nav { min-width: 0; padding-inline-start: 20px; }
+}
+@media (max-width: 700px) {
+  .reduniv-footer { --rf-gutter: 16px; }
+  .reduniv-footer .rf-main { grid-template-columns: 1fr; gap: 24px; padding-block: 25px; }
+  .reduniv-footer .rf-identity { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .reduniv-footer .rf-logo { width: 164px; }
+  .reduniv-footer .rf-name { font-size: 15px; }
+  .reduniv-footer .rf-affiliation { font-size: 13px; }
+  .reduniv-footer .rf-nav { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rf-divider); padding-top: 17px; }
+  .reduniv-footer .rf-bottom { align-items: flex-start; flex-direction: column; }
+}

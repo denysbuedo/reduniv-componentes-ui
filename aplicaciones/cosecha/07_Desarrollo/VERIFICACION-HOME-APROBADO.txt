@@ -1,0 +1,5 @@
+La demo autocontenida es una copia idéntica del HTML aprobado.
+SHA-256: d4b8d705b090d31fd3b5424685e3d14912db0e8ebf852fca8cb6f45b63b1520d
+Las fuentes CSS y JS son las extraídas del HTML aprobado.
+Pruebas de estructura y navegación: node test-prototipo.cjs.
+Las imágenes PNG/SVG de portada son maquetas de referencia y no capturas de navegador.

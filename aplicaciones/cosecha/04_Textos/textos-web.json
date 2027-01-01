@@ -1,0 +1,28 @@
+{
+  "marca": "cosecha.",
+  "slogan": "Cosechamos conocimiento. Compartimos ciencia.",
+  "hero": {
+    "titulo": "La ciencia de nuestras universidades, en un solo lugar.",
+    "descripcion": "Descubre publicaciones y otros resultados científicos de los repositorios institucionales de la educación superior cubana."
+  },
+  "seo": {
+    "title": "COSECHA | Repositorios y ciencia abierta · RedUniv",
+    "description": "Busca publicaciones y resultados científicos de repositorios institucionales de la educación superior cubana."
+  },
+  "search": {
+    "titulo": "Buscar publicaciones científicas",
+    "placeholder": "Buscar por título, autor o palabra clave…",
+    "ctaPrincipal": "Buscar",
+    "accionAvanzada": "Búsqueda avanzada",
+    "descripcion": "Consulta la producción científica de los repositorios universitarios desde un único lugar."
+  },
+  "footer": {
+    "nombre": "Red Nacional de Investigación y Educación de Avanzada (Reduniv)",
+    "adscripcion": "del Ministerio de Educación Superior, Ciencia e Innovación"
+  },
+  "repositoryInvite": {
+    "titulo": "Incorpora tu repositorio a COSECHA",
+    "descripcion": "Amplía la visibilidad de la producción científica de tu institución.",
+    "accion": "Registrar repositorio"
+  }
+}

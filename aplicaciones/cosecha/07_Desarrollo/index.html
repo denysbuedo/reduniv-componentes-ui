@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSECHA · Propuesta de portada</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="cosecha.css">
+<link rel="stylesheet" href="footer.css">
+
+</head>
+<body>
+<header class="header" id="header"></header>
+<main id="app" class="page" tabindex="-1"></main>
+<div class="prototype-note">Prototipo navegable · No conectado a datos ni servicios reales.</div>
+<footer class="reduniv-footer">
+  <div class="rf-container">
+    <div class="rf-main">
+      <div class="rf-identity">
+        <a class="rf-logo" href="https://reduniv.edu.cu/" aria-label="Portal institucional de Reduniv"><img src="assets/reduniv.png" alt="Reduniv" width="1178" height="481"></a>
+        <div><p class="rf-name">Red Nacional de Investigación y Educación de Avanzada (Reduniv)</p><p class="rf-affiliation">del Ministerio de Educación Superior, Ciencia e Innovación</p></div>
+      </div>
+      <nav class="rf-nav" aria-label="Enlaces institucionales"><p class="rf-nav-title">Enlaces institucionales</p><a href="https://reduniv.edu.cu/">Portal Reduniv</a><a href="https://mes.gob.cu/">Portal del Ministerio</a></nav>
+    </div>
+    <div class="rf-bottom"><p>© 2026 Reduniv</p></div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="decisionDialog" class="modal"><h2>Observaciones</h2><form id="decisionForm"><div class="field"><label for="observation">Motivo y observaciones *</label><textarea id="observation" required></textarea></div><div class="form-actions"><button class="btn btn-outline" type="button" onclick="document.getElementById('decisionDialog').close()">Cancelar</button><button class="btn btn-primary" type="submit">Confirmar</button></div></form></dialog>
+<script>window.COSECHA_ASSETS={logo:"assets/cosecha.png",illustration:"assets/ilustracion-banner.svg"};</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Abrir manual-de-marca.html sin servidor. Imágenes incrustadas. Ver también manual-de-marca.pdf y, para navegación, 07_Desarrollo/demo-portada-autocontenida.html.
